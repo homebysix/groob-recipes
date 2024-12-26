@@ -23,28 +23,28 @@
 			<key>display_name</key>
 			<string>Foldit</string>
 			<key>minimum_os_version</key>
-			<string>10.7</string>
+			<string>10.12</string>
 			<key>name</key>
 			<string>%NAME%</string>
 			<key>unattended_install</key>
 			<true/>
 			<key>unattended_uninstall</key>
 			<true/>
-      <key>items_to_copy</key>
-      <array>
-        <dict>
-          <key>destination_path</key>
-          <string>/Applications</string>
-          <key>group</key>
-          <string>wheel</string>
-          <key>mode</key>
-          <string>a+w</string>
-          <key>source_item</key>
-          <string>Foldit.app</string>
-          <key>user</key>
-          <string>root</string>
-        </dict>
-      </array>
+			<key>items_to_copy</key>
+			<array>
+				<dict>
+				<key>destination_path</key>
+				<string>/Applications</string>
+				<key>group</key>
+				<string>wheel</string>
+				<key>mode</key>
+				<string>a+w</string>
+				<key>source_item</key>
+				<string>Foldit.app</string>
+				<key>user</key>
+				<string>root</string>
+				</dict>
+			</array>
 		</dict>
 	</dict>
 	<key>MinimumVersion</key>
@@ -54,45 +54,10 @@
 	<key>Process</key>
 	<array>
 		<dict>
-			<key>Processor</key>
-			<string>Unarchiver</string>
-			<key>Arguments</key>
-			<dict>
-				<key>archive_path</key>
-				<string>%pathname%</string>
-				<key>destination_path</key>
-				<string>%RECIPE_CACHE_DIR%/%NAME%</string>
-				<key>purge_destination</key>
-				<true/>
-			</dict>
-		</dict>
-		<dict>
-			<key>Processor</key>
-			<string>DmgCreator</string>
-			<key>Arguments</key>
-			<dict>
-				<key>dmg_root</key>
-				<string>%RECIPE_CACHE_DIR%/%NAME%</string>
-				<key>dmg_path</key>
-				<string>%RECIPE_CACHE_DIR%/%NAME%.dmg</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>Arguments</key>
-			<dict>
-				<key>path_list</key>
-				<array>
-					<string>%RECIPE_CACHE_DIR%/%NAME%</string>
-				</array>
-			</dict>
-			<key>Processor</key>
-			<string>PathDeleter</string>
-		</dict>
-		<dict>
 			<key>Arguments</key>
 			<dict>
 				<key>pkg_path</key>
-				<string>%dmg_path%</string>
+				<string>%pathname%</string>
 				<key>repo_subdirectory</key>
 				<string>%MUNKI_REPO_SUBDIR%</string>
 			</dict>
